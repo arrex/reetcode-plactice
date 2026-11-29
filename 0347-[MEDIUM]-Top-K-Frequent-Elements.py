@@ -2,7 +2,7 @@ import heapq
 from collections import Counter
 
 
-class Solution:
+class Solution1:
     """
     Intuition:
         Build a frequency counter. Use this freq counter to build a max
@@ -41,3 +41,19 @@ class Solution:
             res.append(f)
 
         return res
+
+
+class Solution2:
+    """
+    Intuition:
+        Same as Solution1. Cheeky one-liner.
+
+    Runtime:
+        Same as Solution1.
+
+    Memory:
+        Same as Solution1.
+    """
+
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        return heapq.nlargest(k, freq := Counter(nums), key=freq.get)
