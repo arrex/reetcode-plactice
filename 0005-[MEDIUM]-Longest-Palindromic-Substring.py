@@ -6,40 +6,35 @@ class Solution1:
         need to check both cases.
 
     Runtime:
-        O(n) -> consider the case where the substring is of the same length
-        as the input string.
+        O(n^2) as a palindromic substring expansion takes at most O(n) steps
+        and we have O(n) iterations.
 
     Memory:
-        O(1) -> we're only manipulating pointers.
+        O(1) since we're only manipulating pointers.
     """
 
     def longestPalindrome(self, s: str) -> str:
-        N = len(s)
         res = ""
-        resLen = 0
 
-        for i in range(N):
-            # Odd palindromes
+        for i in range(len(s)):
+            # odd palindrome
             l, r = i, i
-
-            while 0 <= l and r < N and s[l] == s[r]:
-                if r - l + 1 > resLen:
+            while l >= 0 and r < len(s) and s[l] == s[r]:
+                if r - l + 1 > len(res):
                     res = s[l : r + 1]
-                    resLen = r - l + 1
 
                 l -= 1
                 r += 1
 
-            # Even palindromes
-            l, r = i, i + 1
+            # even palindrome
+            if i + 1 < len(s):
+                l, r = i, i + 1
+                while l >= 0 and r < len(s) and s[l] == s[r]:
+                    if r - l + 1 > len(res):
+                        res = s[l : r + 1]
 
-            while 0 <= l and r < N and s[l] == s[r]:
-                if r - l + 1 > resLen:
-                    res = s[l : r + 1]
-                    resLen = r - l + 1
-
-                l -= 1
-                r += 1
+                    l -= 1
+                    r += 1
 
         return res
 
@@ -91,3 +86,47 @@ class Solution2:
                         res = s[ix : jx + 1]
 
         return res
+
+
+class Solution3:
+    """
+    Intuition:
+        Same as Solution1, but instead of repeatedly slicing the input
+        string (requires extra memory allocation), we simply keep track
+        of the start index of our result and the length of our result.
+        This way, we can slice only once at the end.
+
+    Runtime:
+        We try each index of the input string which takes O(n) iterations.
+
+        At each index, we expand for both odd and even palindromes which
+        can take up to O(n) steps.
+
+        Thus, the worst case runtime is O(n^2).
+
+    Memory:
+        O(1) auxiliary space.
+    """
+
+    def longestPalindrome(self, s: str) -> str:
+        N = len(s)
+
+        startIx, bestLen = 0, 0
+        for i in range(N):
+            l, r = i, i
+            while l >= 0 and r < N and s[l] == s[r]:
+                l -= 1
+                r += 1
+
+            if r - l - 1 > bestLen:
+                startIx, bestLen = l + 1, r - l - 1
+
+            l, r = i, i + 1
+            while l >= 0 and r < N and s[l] == s[r]:
+                l -= 1
+                r += 1
+
+            if r - l - 1 > bestLen:
+                startIx, bestLen = l + 1, r - l - 1
+
+        return s[startIx : startIx + bestLen]
