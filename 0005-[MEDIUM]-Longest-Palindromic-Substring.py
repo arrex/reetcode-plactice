@@ -48,6 +48,18 @@ class Solution2:
         We start by initializing our base cases or palindromic "cores"
         which include all single character substrings and repeating char
         substrings.
+
+    Runtime:
+        O(n^2) to init dp cache.
+
+        O(n) to init dp cache base cases.
+
+        O(n^2) to populate cache from base cases.
+
+        Overall, O(n^2) runtime.
+
+    Memory:
+        O(n^2) for the dp cache.
     """
 
     def longestPalindrome(self, s: str) -> str:
