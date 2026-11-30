@@ -3,7 +3,7 @@ from math import sqrt
 from typing import List
 
 
-class Solution:
+class Solution1:
     """
     Intuition:
         Use a max heap to track distances. Since we have
@@ -35,3 +35,34 @@ class Solution:
                 heapq.heappop(maxHeap)
 
         return [p for _, p in maxHeap]
+
+
+class Solution2:
+    """
+    Intuition:
+        Instead of bounding the heap at size k, we just heapify all the
+        points which takes O(n) time.
+
+        Also, notice how we can save a sqrt() calculation on all points.
+
+    Runtime:
+        O(n) to build the heap.
+
+        O(k log n) to pop the k closest points.
+
+        Overall, O(k log n).
+
+    Memory:
+        O(n) for the heap.
+    """
+
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
+        heap = [(x**2 + y**2, x, y) for x, y in points]
+        heapq.heapify(heap)
+
+        res = []
+        for _ in range(k):
+            _, x, y = heapq.heappop(heap)
+            res.append([x, y])
+
+        return res
