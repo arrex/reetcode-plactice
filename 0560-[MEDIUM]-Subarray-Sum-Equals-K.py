@@ -34,6 +34,8 @@ class Solution:
             if runningSum == k:
                 res += 1
 
+            # we can form subarr sum k by removing prefixes
+            # that sum up to prefix - k
             if runningSum - k in freq:
                 res += freq[runningSum - k]
 
